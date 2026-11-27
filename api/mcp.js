@@ -91,7 +91,7 @@ const TOOLS = {
 async function handle(req) {
   const secret = env("SECRET");
   if (secret.length < 24 || new URL(req.url, "https://localhost").searchParams.get("key") !== secret) {
-    return new Response("Not found", { status: 404 });
+return new Response(!secret ? "No SECRET" : secret.length < 24 ? "SECRET too short" : "Key does not match", { status: 404 });
   }
   if (req.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
   let msg;
